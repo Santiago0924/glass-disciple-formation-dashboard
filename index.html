@@ -1040,7 +1040,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.74) 50%, rgba(248, 250, 252, 0.82) 100%);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      z-index: 0;
+      z-index: -1;
       pointer-events: none;
     }
 
@@ -1088,7 +1088,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.76) 100%);
       backdrop-filter: blur(24px) saturate(160%);
       -webkit-backdrop-filter: blur(24px) saturate(160%);
-      z-index: 0;
+      z-index: -1;
       pointer-events: none;
     }
 
@@ -1114,7 +1114,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.74) 100%);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
-      z-index: 0;
+      z-index: -1;
       pointer-events: none;
     }
 
@@ -1424,9 +1424,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
     html.dark .bg-surface::before {
       background: rgba(17, 24, 39, 0.72) !important;
     }
-    html.dark .bg-canvas {
-      background-color: rgba(10, 14, 31, 0.55) !important;
-      border-color: rgba(30, 41, 59, 0.50) !important;
+    html.dark .bg-canvas,
+    html.dark .bg-canvas\/70 {
+      background-color: rgba(10, 14, 31, 0.58) !important;
+      border-color: rgba(30, 41, 59, 0.65) !important;
+    }
+    html.dark .border-borderSoft {
+      border-color: rgba(51, 65, 85, 0.65) !important;
+    }
+    html.dark .bg-medMagentaTint {
+      background-color: rgba(233, 30, 99, 0.22) !important;
+      border-color: rgba(244, 114, 182, 0.35) !important;
+    }
+    html.dark .text-medMagentaDark {
+      color: #F472B6 !important;
+    }
+    html.dark .bg-medSkyTint {
+      background-color: rgba(33, 150, 243, 0.22) !important;
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    html.dark .text-medSkyDark {
+      color: #38BDF8 !important;
+    }
+    html.dark .bg-medGreenTint {
+      background-color: rgba(76, 175, 80, 0.22) !important;
+      border-color: rgba(74, 222, 128, 0.32) !important;
+    }
+    html.dark .text-medGreenDark {
+      color: #4ADE80 !important;
+    }
+    html.dark .bg-medAmberTint {
+      background-color: rgba(251, 191, 36, 0.22) !important;
+      border-color: rgba(251, 191, 36, 0.32) !important;
+    }
+    html.dark .text-medAmberDark {
+      color: #FBBF24 !important;
+    }
+    html.dark .bg-medOrangeTint {
+      background-color: rgba(249, 115, 22, 0.22) !important;
+      border-color: rgba(251, 146, 60, 0.32) !important;
+    }
+    html.dark .text-medOrangeDark {
+      color: #FB923C !important;
+    }
+    html.dark .bg-medRedTint {
+      background-color: rgba(248, 113, 113, 0.22) !important;
+      border-color: rgba(248, 113, 113, 0.32) !important;
+    }
+    html.dark .text-medRedDark {
+      color: #F87171 !important;
     }
     html.dark header.sticky {
       background: transparent !important;
