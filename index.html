@@ -1023,13 +1023,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
 
     .bg-surface {
-      position: relative;
       z-index: 10;
       isolation: isolate;
       background: transparent !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       border-color: rgba(255, 255, 255, 0.92) !important;
+    }
+    .bg-surface:not(.fixed):not(.absolute):not([role="dialog"]):not([role="listbox"]) {
+      position: relative;
     }
 
     .bg-surface::before {
@@ -1526,6 +1528,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     #date-range-popover:not(.hidden),
     #global-date-popover:not(.hidden),
+    #encounter-date-popover:not(.hidden),
     [role="dialog"]:not(.hidden),
     [role="listbox"]:not(.hidden) {
       animation: applePopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1539,7 +1542,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
 
     #date-range-popover,
+    #global-date-popover {
+      position: fixed !important;
+    }
+    @media (min-width: 640px) {
+      #date-range-popover,
+      #global-date-popover {
+        position: absolute !important;
+      }
+    }
+    #encounter-date-popover,
+    [role="listbox"] {
+      position: fixed !important;
+    }
+
+    #date-range-popover,
     #global-date-popover,
+    #encounter-date-popover,
     [role="dialog"],
     [role="listbox"] {
       z-index: 1200 !important;
@@ -1549,8 +1568,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       border-color: #E2E8F0 !important;
       box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(15, 23, 42, 0.08) !important;
     }
+    [role="listbox"] {
+      z-index: 1300 !important;
+    }
     #date-range-popover::before,
     #global-date-popover::before,
+    #encounter-date-popover::before,
     [role="dialog"]::before,
     [role="listbox"]::before {
       display: none !important;
@@ -1558,6 +1581,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     #date-range-popover .bg-canvas,
     #global-date-popover .bg-canvas,
+    #encounter-date-popover .bg-canvas,
     [role="dialog"] .bg-canvas,
     [role="listbox"] .bg-canvas {
       background-color: #F8FAFC !important;
@@ -1566,6 +1590,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     html.dark #date-range-popover,
     html.dark #global-date-popover,
+    html.dark #encounter-date-popover,
     html.dark [role="dialog"],
     html.dark [role="listbox"] {
       background: #0F172A !important;
@@ -1575,6 +1600,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     html.dark #date-range-popover .bg-canvas,
     html.dark #global-date-popover .bg-canvas,
+    html.dark #encounter-date-popover .bg-canvas,
     html.dark [role="dialog"] .bg-canvas {
       background-color: #1E293B !important;
       border-color: #334155 !important;
@@ -2260,26 +2286,59 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label for="proj-encounter-month" class="block text-[11px] font-semibold text-muted">Fecha del Encuentro</label>
+                  <span class="block text-[11px] font-semibold text-muted">Fecha del Encuentro</span>
                   <button id="proj-encounter-clear" type="button" class="hidden text-[10px] font-semibold text-medMagentaDark hover:underline">Limpiar</button>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <select id="proj-encounter-day" aria-label="Día del Encuentro" class="w-full h-8 px-2 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
-                    <option value="">Día</option>
-                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-                    <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
-                    <option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
-                    <option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option>
-                    <option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option>
-                    <option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option>
-                    <option value="31">31</option>
-                  </select>
-                  <select id="proj-encounter-month" aria-label="Mes del Encuentro" class="w-full h-8 px-2 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
-                    <option value="">Mes</option>
-                    <option value="1">Ene</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Abr</option>
-                    <option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Ago</option>
-                    <option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dic</option>
-                  </select>
+                <button id="encounter-date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" class="w-full h-8 inline-flex items-center justify-between gap-2 rounded-xl border border-borderSoft bg-canvas hover:bg-surface px-2.5 text-xs font-semibold text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-medMagenta">
+                  <span class="inline-flex items-center gap-1.5 min-w-0">
+                    <svg class="w-3.5 h-3.5 text-medMagentaDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span id="encounter-date-label" class="truncate text-muted font-medium">Elegir día y mes</span>
+                  </span>
+                  <svg class="w-3.5 h-3.5 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+
+                <div id="encounter-date-popover" role="dialog" aria-label="Selector de fecha del Encuentro" class="hidden fixed w-[300px] max-w-[calc(100vw-24px)] max-h-[82dvh] overflow-y-auto z-[1200] bg-surface border border-borderSoft rounded-2xl shadow-2xl p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <button id="enc-cal-prev-month" type="button" aria-label="Mes anterior" class="w-7 h-7 rounded-lg border border-borderSoft bg-canvas hover:bg-surface text-ink flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <select id="enc-cal-month-select" aria-label="Mes del Encuentro" class="rounded-lg border border-borderSoft bg-canvas px-2 py-1 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-medMagenta max-w-full">
+                        <option value="0">Enero</option>
+                        <option value="1">Febrero</option>
+                        <option value="2">Marzo</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Mayo</option>
+                        <option value="5">Junio</option>
+                        <option value="6">Julio</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Septiembre</option>
+                        <option value="9">Octubre</option>
+                        <option value="10">Noviembre</option>
+                        <option value="11">Diciembre</option>
+                      </select>
+                      <input id="enc-cal-year-input" type="number" min="2026" max="2035" value="2027" aria-label="Año del Encuentro" class="w-16 rounded-lg border border-borderSoft bg-canvas px-2 py-1 text-xs font-semibold text-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-medMagenta">
+                    </div>
+                    <button id="enc-cal-next-month" type="button" aria-label="Mes siguiente" class="w-7 h-7 rounded-lg border border-borderSoft bg-canvas hover:bg-surface text-ink flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                  </div>
+
+                  <p class="text-[11px] font-medium text-medMagentaDark mb-2">
+                    Elige el día límite del Encuentro
+                  </p>
+
+                  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-muted mb-1">
+                    <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+                  </div>
+                  <div id="enc-cal-days-grid" class="grid grid-cols-7 gap-1 text-center max-h-[220px] overflow-y-auto pr-0.5"></div>
                 </div>
               </div>
             </div>
@@ -3067,12 +3126,22 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
       const projHorizonUnitLabel = document.getElementById('proj-horizon-unit-label');
       const projPaceSelect = document.getElementById('proj-pace-select');
       const projStageFilter = document.getElementById('proj-stage-filter');
-      const projEncounterDay = document.getElementById('proj-encounter-day');
-      const projEncounterMonth = document.getElementById('proj-encounter-month');
+      const encounterDateTrigger = document.getElementById('encounter-date-trigger');
+      const encounterDateLabel = document.getElementById('encounter-date-label');
+      const encounterDatePopover = document.getElementById('encounter-date-popover');
+      const encCalPrevBtn = document.getElementById('enc-cal-prev-month');
+      const encCalNextBtn = document.getElementById('enc-cal-next-month');
+      const encCalMonthSelect = document.getElementById('enc-cal-month-select');
+      const encCalYearInput = document.getElementById('enc-cal-year-input');
+      const encCalDaysGrid = document.getElementById('enc-cal-days-grid');
       const projEncounterClear = document.getElementById('proj-encounter-clear');
       const projPresetBtns = document.querySelectorAll('.proj-preset-btn');
       const projTableBody = document.getElementById('verificacion-projection-body');
       const projColTarget = document.getElementById('proj-col-target');
+
+      if (encounterDatePopover && encounterDatePopover.parentNode !== document.body) {
+        document.body.appendChild(encounterDatePopover);
+      }
 
       const projKpiTotal = document.getElementById('proj-kpi-total');
       const projKpiFinished = document.getElementById('proj-kpi-finished');
@@ -3083,6 +3152,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
       const projKpiDateSub = document.getElementById('proj-kpi-date-sub');
 
       const SPANISH_MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+      let encounterDateIso = null; // 'YYYY-MM-DD'
+      let encCalViewYear = 2027;
+      let encCalViewMonth = 0; // Enero 2027
 
       function addWeeksToIsoObj(isoDate, weeks) {
         const parts = (isoDate || '2026-12-30').split('-').map(Number);
@@ -3099,40 +3172,111 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         return addWeeksToIsoObj(isoDate, weeks).label;
       }
 
-      function getEncounterLimitInfo(refIsoDate) {
-        const dayRaw = Number(projEncounterDay ? projEncounterDay.value : 0);
-        const monthRaw = Number(projEncounterMonth ? projEncounterMonth.value : 0);
-        if (!dayRaw || !monthRaw) return { active: false };
+      function formatEncounterDateLabel(iso) {
+        if (!iso) return 'Elegir día y mes';
+        const parts = iso.split('-').map(Number);
+        const y = parts[0] || 2027;
+        const m = parts[1] || 1;
+        const d = parts[2] || 1;
+        return d + ' ' + SPANISH_MONTHS_SHORT[m - 1] + ' ' + y;
+      }
 
-        const parts = (refIsoDate || '2026-12-30').split('-').map(Number);
-        const refY = parts[0] || 2026;
-        const refM = parts[1] || 12;
-        const refD = parts[2] || 30;
-        const refUtc = Date.UTC(refY, refM - 1, refD);
-
-        let encY = refY;
-        const maxDaysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
-        let clampedD = Math.min(dayRaw, maxDaysInMonth(encY, monthRaw));
-        let encUtc = Date.UTC(encY, monthRaw - 1, clampedD);
-
-        if (encUtc < refUtc) {
-          encY = refY + 1;
-          clampedD = Math.min(dayRaw, maxDaysInMonth(encY, monthRaw));
-          encUtc = Date.UTC(encY, monthRaw - 1, clampedD);
+      function syncEncounterTriggerUI() {
+        if (encounterDateLabel) {
+          encounterDateLabel.textContent = formatEncounterDateLabel(encounterDateIso);
+          encounterDateLabel.classList.toggle('text-muted', !encounterDateIso);
+          encounterDateLabel.classList.toggle('font-medium', !encounterDateIso);
+          encounterDateLabel.classList.toggle('text-ink', Boolean(encounterDateIso));
+          encounterDateLabel.classList.toggle('font-semibold', Boolean(encounterDateIso));
         }
+        if (projEncounterClear) {
+          projEncounterClear.classList.toggle('hidden', !encounterDateIso);
+        }
+      }
+
+      function getEncounterLimitInfo(refIsoDate) {
+        if (!encounterDateIso) return { active: false };
+        const parts = (refIsoDate || '2026-12-30').split('-').map(Number);
+        const refUtc = Date.UTC(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 30);
+
+        const eParts = encounterDateIso.split('-').map(Number);
+        const encY = eParts[0] || 2027;
+        const encM = eParts[1] || 1;
+        const encD = eParts[2] || 1;
+        const encUtc = Date.UTC(encY, encM - 1, encD);
 
         const diffDays = Math.max(0, Math.round((encUtc - refUtc) / 86400000));
         const weeks = Math.max(0, Math.floor(diffDays / 7));
-        const iso = encY + '-' + String(monthRaw).padStart(2, '0') + '-' + String(clampedD).padStart(2, '0');
-        const label = clampedD + ' ' + SPANISH_MONTHS_SHORT[monthRaw - 1] + ' ' + encY;
-        return { active: true, weeks, diffDays, iso, label };
+        const label = encD + ' ' + SPANISH_MONTHS_SHORT[encM - 1] + ' ' + encY;
+        return { active: true, weeks, diffDays, iso: encounterDateIso, label };
+      }
+
+      function renderEncounterCalendarGrid() {
+        if (!encCalDaysGrid) return;
+        if (encCalMonthSelect) encCalMonthSelect.value = String(encCalViewMonth);
+        if (encCalYearInput) encCalYearInput.value = String(encCalViewYear);
+        if (typeof window.syncMedCustomSelects === 'function') window.syncMedCustomSelects();
+
+        const firstDow = (new Date(Date.UTC(encCalViewYear, encCalViewMonth, 1)).getUTCDay() + 6) % 7; // Lunes = 0
+        const daysInMonth = new Date(Date.UTC(encCalViewYear, encCalViewMonth + 1, 0)).getUTCDate();
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+          cells.push('<span class="h-8"></span>');
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = encCalViewYear + '-' + String(encCalViewMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          const isSelected = encounterDateIso === iso;
+          const cls = isSelected
+            ? 'bg-medMagentaDark text-white font-bold shadow-sm'
+            : 'text-ink hover:bg-medMagentaTint hover:text-medMagentaDark font-medium';
+          cells.push(
+            '<button type="button" data-enc-iso="' + iso + '" class="h-8 w-full rounded-lg text-xs transition-colors ' + cls + '">' + d + '</button>'
+          );
+        }
+        encCalDaysGrid.innerHTML = cells.join('');
+      }
+
+      function positionEncounterPopover() {
+        if (!encounterDateTrigger || !encounterDatePopover) return;
+        const rect = encounterDateTrigger.getBoundingClientRect();
+        const popW = Math.min(300, window.innerWidth - 24);
+        encounterDatePopover.style.width = popW + 'px';
+        const leftPos = Math.max(12, Math.min(rect.right - popW, window.innerWidth - popW - 12));
+        encounterDatePopover.style.left = leftPos + 'px';
+        const spaceBelow = window.innerHeight - rect.bottom;
+        if (spaceBelow >= 300 || spaceBelow >= rect.top) {
+          encounterDatePopover.style.top = (rect.bottom + 6) + 'px';
+          encounterDatePopover.style.bottom = 'auto';
+        } else {
+          encounterDatePopover.style.bottom = (window.innerHeight - rect.top + 6) + 'px';
+          encounterDatePopover.style.top = 'auto';
+        }
+      }
+
+      function closeEncounterPopover() {
+        if (!encounterDatePopover) return;
+        encounterDatePopover.classList.add('hidden');
+        if (encounterDateTrigger) encounterDateTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function openEncounterPopover() {
+        if (!encounterDatePopover) return;
+        if (encounterDateIso) {
+          const parts = encounterDateIso.split('-').map(Number);
+          if (parts[0]) encCalViewYear = parts[0];
+          if (parts[1]) encCalViewMonth = parts[1] - 1;
+        }
+        renderEncounterCalendarGrid();
+        positionEncounterPopover();
+        encounterDatePopover.classList.remove('hidden');
+        if (encounterDateTrigger) encounterDateTrigger.setAttribute('aria-expanded', 'true');
       }
 
       function clearEncounterDate() {
-        if (projEncounterDay) projEncounterDay.value = '';
-        if (projEncounterMonth) projEncounterMonth.value = '';
-        if (projEncounterClear) projEncounterClear.classList.add('hidden');
-        if (typeof window.syncMedCustomSelects === 'function') window.syncMedCustomSelects();
+        encounterDateIso = null;
+        syncEncounterTriggerUI();
+        renderEncounterCalendarGrid();
       }
 
       function getProjectionWeeks() {
@@ -3254,8 +3398,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
         const encInfo = getEncounterLimitInfo(maxReportDate);
         if (projEncounterClear) {
-          const hasAnyEnc = Boolean((projEncounterDay && projEncounterDay.value) || (projEncounterMonth && projEncounterMonth.value));
-          projEncounterClear.classList.toggle('hidden', !hasAnyEnc);
+          projEncounterClear.classList.toggle('hidden', !encounterDateIso);
         }
 
         const horizonWeeks = encInfo.active ? encInfo.weeks : getProjectionWeeks();
@@ -3457,8 +3600,83 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
       if (projHorizonInput) projHorizonInput.addEventListener('input', () => { clearEncounterDate(); renderVerifProjection(); });
       if (projPaceSelect) projPaceSelect.addEventListener('change', () => renderVerifProjection());
       if (projStageFilter) projStageFilter.addEventListener('change', () => renderVerifProjection());
-      if (projEncounterDay) projEncounterDay.addEventListener('change', () => renderVerifProjection());
-      if (projEncounterMonth) projEncounterMonth.addEventListener('change', () => renderVerifProjection());
+      if (encounterDateTrigger) {
+        encounterDateTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (encounterDatePopover && !encounterDatePopover.classList.contains('hidden')) {
+            closeEncounterPopover();
+          } else {
+            openEncounterPopover();
+          }
+        });
+      }
+      if (encounterDatePopover) {
+        encounterDatePopover.addEventListener('click', (e) => e.stopPropagation());
+      }
+      if (encCalPrevBtn) {
+        encCalPrevBtn.addEventListener('click', () => {
+          encCalViewMonth -= 1;
+          if (encCalViewMonth < 0) {
+            encCalViewMonth = 11;
+            encCalViewYear = Math.max(2026, encCalViewYear - 1);
+          }
+          renderEncounterCalendarGrid();
+        });
+      }
+      if (encCalNextBtn) {
+        encCalNextBtn.addEventListener('click', () => {
+          encCalViewMonth += 1;
+          if (encCalViewMonth > 11) {
+            encCalViewMonth = 0;
+            encCalViewYear = Math.min(2035, encCalViewYear + 1);
+          }
+          renderEncounterCalendarGrid();
+        });
+      }
+      if (encCalMonthSelect) {
+        encCalMonthSelect.addEventListener('change', () => {
+          encCalViewMonth = Number(encCalMonthSelect.value) || 0;
+          renderEncounterCalendarGrid();
+        });
+      }
+      if (encCalYearInput) {
+        encCalYearInput.addEventListener('change', () => {
+          const y = Math.max(2026, Math.min(2035, Number(encCalYearInput.value) || 2027));
+          encCalViewYear = y;
+          renderEncounterCalendarGrid();
+        });
+      }
+      if (encCalDaysGrid) {
+        encCalDaysGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-enc-iso]');
+          if (!btn) return;
+          encounterDateIso = btn.getAttribute('data-enc-iso');
+          syncEncounterTriggerUI();
+          renderEncounterCalendarGrid();
+          closeEncounterPopover();
+          renderVerifProjection();
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!encounterDatePopover || encounterDatePopover.classList.contains('hidden')) return;
+        if (encounterDatePopover.contains(e.target) || (encounterDateTrigger && encounterDateTrigger.contains(e.target))) return;
+        if (e.target && e.target.closest && e.target.closest('[role="listbox"]')) return;
+        closeEncounterPopover();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && encounterDatePopover && !encounterDatePopover.classList.contains('hidden')) {
+          closeEncounterPopover();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (encounterDatePopover && !encounterDatePopover.classList.contains('hidden')) positionEncounterPopover();
+      });
+      window.addEventListener('scroll', (e) => {
+        if (!encounterDatePopover || encounterDatePopover.classList.contains('hidden')) return;
+        if (e.target === encounterDatePopover || encounterDatePopover.contains(e.target)) return;
+        if (e.target && e.target.closest && e.target.closest('[role="listbox"]')) return;
+        closeEncounterPopover();
+      }, true);
       if (projEncounterClear) projEncounterClear.addEventListener('click', () => { clearEncounterDate(); renderVerifProjection(); });
       projPresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -5072,7 +5290,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         if (selectEl.dataset.medEnhanced === '1') return;
         selectEl.dataset.medEnhanced = '1';
 
-        const isCompact = selectEl.id === 'cal-month-select' || selectEl.id === 'proj-encounter-day' || selectEl.id === 'proj-encounter-month';
+        const isCompact = selectEl.id === 'cal-month-select' || selectEl.id === 'enc-cal-month-select';
         const isAutoLg = selectEl.classList.contains('lg:w-auto');
         const heightCls = selectEl.classList.contains('h-10') ? 'h-10' : (selectEl.classList.contains('h-8') || isCompact ? 'h-8' : 'h-9');
 
@@ -5082,7 +5300,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         selectEl.setAttribute('aria-hidden', 'true');
 
         const wrap = document.createElement('div');
-        wrap.className = selectEl.id === 'cal-month-select' ? 'relative inline-block' : (isAutoLg ? 'relative w-full lg:w-auto' : 'relative w-full');
+        wrap.className = (selectEl.id === 'cal-month-select' || selectEl.id === 'enc-cal-month-select') ? 'relative inline-block' : (isAutoLg ? 'relative w-full lg:w-auto' : 'relative w-full');
 
         const trigger = document.createElement('button');
         trigger.type = 'button';
@@ -5110,7 +5328,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
         const menu = document.createElement('div');
         menu.setAttribute('role', 'listbox');
-        menu.className = 'hidden fixed z-[1200] bg-surface border border-borderSoft rounded-2xl shadow-2xl p-1.5 max-h-64 overflow-y-auto space-y-0.5';
+        menu.className = 'hidden fixed z-[1300] bg-surface border border-borderSoft rounded-2xl shadow-2xl p-1.5 max-h-64 overflow-y-auto space-y-0.5';
 
         Array.from(selectEl.options).forEach((opt) => {
           const optBtn = document.createElement('button');
@@ -5158,7 +5376,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         if (e.key === 'Escape' && openCustomMenu) closeAllCustomSelects();
       });
       window.addEventListener('resize', closeAllCustomSelects);
-      window.addEventListener('scroll', closeAllCustomSelects, true);
+      window.addEventListener('scroll', (e) => {
+        if (openCustomMenu && openCustomMenu.menu && (e.target === openCustomMenu.menu || openCustomMenu.menu.contains(e.target))) return;
+        closeAllCustomSelects();
+      }, true);
 
       window.syncMedCustomSelects = syncMedCustomSelects;
     })();
