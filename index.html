@@ -2194,7 +2194,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 Historial real
               </button>
               <button id="verif-mode-projection" type="button" role="tab" aria-selected="false" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-colors">
-                Proyección Pre-Encuentro
+                Proyección hasta el Encuentro
               </button>
             </div>
             <button id="verif-pinned-coe-pill" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-medSkyTint text-medSkyDark text-xs font-semibold hover:opacity-85 transition-opacity" title="Quitar selección de líder/COE fijado">
@@ -2212,11 +2212,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </div>
         </div>
 
-        <!-- Panel de controles y resumen de Proyección Pre-Encuentro -->
+        <!-- Panel de controles y resumen de Proyección hasta el Encuentro -->
         <div id="verif-projection-controls" class="hidden border-b border-borderSoft bg-canvas/70 px-5 py-3 space-y-2.5">
           <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-3">
             <!-- Horizonte en semanas o meses -->
-            <div class="lg:col-span-7 space-y-1.5">
+            <div class="lg:col-span-5 space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-semibold text-ink">Horizonte:</span>
                 <div class="inline-flex rounded-lg border border-borderSoft bg-surface p-0.5 text-xs">
@@ -2237,8 +2237,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
             </div>
 
-            <!-- Ritmo y filtro por etapa proyectada -->
-            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Ritmo, etapa proyectada y fecha límite del Encuentro -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label for="proj-pace-select" class="block text-[11px] font-semibold text-muted mb-1">Ritmo de avance</label>
                 <select id="proj-pace-select" class="w-full h-8 px-2.5 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
@@ -2251,12 +2251,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <label for="proj-stage-filter" class="block text-[11px] font-semibold text-muted mb-1">Etapa proyectada</label>
                 <select id="proj-stage-filter" class="w-full h-8 px-2.5 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
                   <option value="all" selected>Todas las etapas</option>
-                  <option value="0">ERE - Evangelismo</option>
-                  <option value="1">ERE - Sacrificio</option>
-                  <option value="2">ERE - Arrepentimiento</option>
-                  <option value="3">ERE - Bautismo</option>
-                  <option value="4">Finaliza Pre-Encuentro (Post - Encuentro)</option>
+                  <option value="0">ERE - Evangelismo (C1–C4)</option>
+                  <option value="1">ERE - Sacrificio (C1–C7)</option>
+                  <option value="2">ERE - Arrepentimiento (C1–C9)</option>
+                  <option value="3">ERE - Bautismo (C1–C8)</option>
+                  <option value="ready">Listo para Encuentro (Bautismo C8)</option>
                 </select>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="proj-encounter-month" class="block text-[11px] font-semibold text-muted">Fecha del Encuentro</label>
+                  <button id="proj-encounter-clear" type="button" class="hidden text-[10px] font-semibold text-medMagentaDark hover:underline">Limpiar</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <select id="proj-encounter-day" aria-label="Día del Encuentro" class="w-full h-8 px-2 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
+                    <option value="">Día</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                    <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    <option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
+                    <option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option>
+                    <option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option>
+                    <option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="proj-encounter-month" aria-label="Mes del Encuentro" class="w-full h-8 px-2 rounded-lg border border-borderSoft bg-surface text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-medMagentaDark">
+                    <option value="">Mes</option>
+                    <option value="1">Ene</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Abr</option>
+                    <option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Ago</option>
+                    <option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dic</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
@@ -2272,10 +2296,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
             <div class="bg-surface border border-borderSoft rounded-xl px-3.5 py-2.5">
               <div class="flex items-baseline justify-between gap-2">
-                <p class="text-[11px] font-semibold text-muted uppercase tracking-wider">Finalizan Pre-Enc.</p>
+                <p class="text-[11px] font-semibold text-muted uppercase tracking-wider">Listos p/ Encuentro</p>
                 <p id="proj-kpi-finished" class="font-display text-lg font-bold text-medGreenDark tabular-nums">0</p>
               </div>
-              <p id="proj-kpi-finished-sub" class="text-[11px] text-muted mt-0.5 truncate">0% completan las 36 clases ERE</p>
+              <p id="proj-kpi-finished-sub" class="text-[11px] text-muted mt-0.5 truncate">0% alcanzan Bautismo C8 (28 clases)</p>
             </div>
             <div class="bg-surface border border-borderSoft rounded-xl px-3.5 py-2.5">
               <div class="flex items-baseline justify-between gap-2">
@@ -2286,7 +2310,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
             <div class="bg-surface border border-borderSoft rounded-xl px-3.5 py-2.5">
               <div class="flex items-baseline justify-between gap-2">
-                <p class="text-[11px] font-semibold text-muted uppercase tracking-wider">Horizonte</p>
+                <p class="text-[11px] font-semibold text-muted uppercase tracking-wider">Horizonte / Límite</p>
                 <p id="proj-kpi-date" class="font-display text-sm font-bold text-ink tabular-nums">+8 semanas</p>
               </div>
               <p id="proj-kpi-date-sub" class="text-[11px] text-muted mt-0.5 truncate">Desde último reporte activo</p>
@@ -2314,7 +2338,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </table>
         </div>
 
-        <!-- Vista 2: Tabla Proyección Pre-Encuentro -->
+        <!-- Vista 2: Tabla Proyección hasta el Encuentro -->
         <div id="verif-projection-table-wrap" class="hidden overflow-x-auto">
           <table class="w-full min-w-[760px] text-left border-collapse">
             <thead>
@@ -2323,8 +2347,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <th class="py-3 px-4">Iglesia / Barrio COE</th>
                 <th class="py-3 px-4">Estado actual</th>
                 <th id="proj-col-target" class="py-3 px-4">Proyección (+8 sem)</th>
-                <th class="py-3 px-4">Avance Pre-Encuentro (36 clases)</th>
-                <th class="py-3 px-4 text-right">Cierre estimado</th>
+                <th class="py-3 px-4">Avance hasta el Encuentro (28 clases)</th>
+                <th class="py-3 px-4 text-right">Cierre Bautismo C8</th>
               </tr>
             </thead>
             <tbody id="verificacion-projection-body" class="divide-y divide-borderSoft text-sm">
@@ -2999,9 +3023,34 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         }
       }
 
-      // Proyección de avance de clases en COEs hasta finalizar Pre-Encuentro
+      // Proyección de avance de clases en COEs hasta la última clase de ERE - Bautismo (28 clases)
       let verifMode = 'history'; // 'history' | 'projection'
       let projUnit = 'weeks'; // 'weeks' | 'months'
+
+      const ERE_STAGE_CLASSES = [4, 7, 9, 8]; // Evangelismo: 4, Sacrificio: 7, Arrepentimiento: 9, Bautismo: 8
+      const ERE_TOTAL_CLASSES = 28; // 4 + 7 + 9 + 8 = 28 clases hasta última de Bautismo (C8)
+
+      function toEreStep(stage, cls) {
+        if (stage >= 4) return ERE_TOTAL_CLASSES;
+        let step = 0;
+        for (let s = 0; s < stage; s++) {
+          step += ERE_STAGE_CLASSES[s] || 0;
+        }
+        const maxC = ERE_STAGE_CLASSES[stage] || 8;
+        return step + Math.max(1, Math.min(maxC, Number(cls) || 1));
+      }
+
+      function fromEreStep(step) {
+        let rem = Math.max(1, Math.min(ERE_TOTAL_CLASSES, Math.round(step)));
+        for (let s = 0; s < ERE_STAGE_CLASSES.length; s++) {
+          const cap = ERE_STAGE_CLASSES[s];
+          if (rem <= cap) {
+            return { stage: s, cls: rem };
+          }
+          rem -= cap;
+        }
+        return { stage: 3, cls: 8 };
+      }
 
       const modeHistoryBtn = document.getElementById('verif-mode-history');
       const modeProjectionBtn = document.getElementById('verif-mode-projection');
@@ -3018,6 +3067,9 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
       const projHorizonUnitLabel = document.getElementById('proj-horizon-unit-label');
       const projPaceSelect = document.getElementById('proj-pace-select');
       const projStageFilter = document.getElementById('proj-stage-filter');
+      const projEncounterDay = document.getElementById('proj-encounter-day');
+      const projEncounterMonth = document.getElementById('proj-encounter-month');
+      const projEncounterClear = document.getElementById('proj-encounter-clear');
       const projPresetBtns = document.querySelectorAll('.proj-preset-btn');
       const projTableBody = document.getElementById('verificacion-projection-body');
       const projColTarget = document.getElementById('proj-col-target');
@@ -3032,14 +3084,55 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
       const SPANISH_MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
-      function addWeeksToIso(isoDate, weeks) {
-        const parts = (isoDate || '2026-12-25').split('-').map(Number);
-        const dt = new Date(Date.UTC(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 25));
+      function addWeeksToIsoObj(isoDate, weeks) {
+        const parts = (isoDate || '2026-12-30').split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 30));
         dt.setUTCDate(dt.getUTCDate() + Math.round(weeks * 7));
         const d = dt.getUTCDate();
-        const m = SPANISH_MONTHS_SHORT[dt.getUTCMonth()];
+        const mIdx = dt.getUTCMonth();
         const y = dt.getUTCFullYear();
-        return d + ' ' + m + ' ' + y;
+        const iso = y + '-' + String(mIdx + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        return { iso, label: d + ' ' + SPANISH_MONTHS_SHORT[mIdx] + ' ' + y };
+      }
+
+      function addWeeksToIso(isoDate, weeks) {
+        return addWeeksToIsoObj(isoDate, weeks).label;
+      }
+
+      function getEncounterLimitInfo(refIsoDate) {
+        const dayRaw = Number(projEncounterDay ? projEncounterDay.value : 0);
+        const monthRaw = Number(projEncounterMonth ? projEncounterMonth.value : 0);
+        if (!dayRaw || !monthRaw) return { active: false };
+
+        const parts = (refIsoDate || '2026-12-30').split('-').map(Number);
+        const refY = parts[0] || 2026;
+        const refM = parts[1] || 12;
+        const refD = parts[2] || 30;
+        const refUtc = Date.UTC(refY, refM - 1, refD);
+
+        let encY = refY;
+        const maxDaysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+        let clampedD = Math.min(dayRaw, maxDaysInMonth(encY, monthRaw));
+        let encUtc = Date.UTC(encY, monthRaw - 1, clampedD);
+
+        if (encUtc < refUtc) {
+          encY = refY + 1;
+          clampedD = Math.min(dayRaw, maxDaysInMonth(encY, monthRaw));
+          encUtc = Date.UTC(encY, monthRaw - 1, clampedD);
+        }
+
+        const diffDays = Math.max(0, Math.round((encUtc - refUtc) / 86400000));
+        const weeks = Math.max(0, Math.floor(diffDays / 7));
+        const iso = encY + '-' + String(monthRaw).padStart(2, '0') + '-' + String(clampedD).padStart(2, '0');
+        const label = clampedD + ' ' + SPANISH_MONTHS_SHORT[monthRaw - 1] + ' ' + encY;
+        return { active: true, weeks, diffDays, iso, label };
+      }
+
+      function clearEncounterDate() {
+        if (projEncounterDay) projEncounterDay.value = '';
+        if (projEncounterMonth) projEncounterMonth.value = '';
+        if (projEncounterClear) projEncounterClear.classList.add('hidden');
+        if (typeof window.syncMedCustomSelects === 'function') window.syncMedCustomSelects();
       }
 
       function getProjectionWeeks() {
@@ -3081,10 +3174,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         }
       }
 
-      function syncPresetButtons(weeksVal) {
+      function syncPresetButtons(weeksVal, encounterActive) {
         projPresetBtns.forEach((btn) => {
           const pWeeks = Number(btn.getAttribute('data-proj-preset'));
-          const isMatch = projUnit === 'weeks' && pWeeks === weeksVal;
+          const isMatch = !encounterActive && projUnit === 'weeks' && pWeeks === weeksVal;
           btn.classList.toggle('border-medMagentaDark', isMatch);
           btn.classList.toggle('bg-medMagentaTint', isMatch);
           btn.classList.toggle('text-medMagentaDark', isMatch);
@@ -3116,7 +3209,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
         if (verifSubtitle) {
           verifSubtitle.textContent = isProj
-            ? 'Simulación de avance de clases por COE hasta finalizar la etapa de Pre-Encuentro (36 clases ERE)'
+            ? 'Simulación de avance de clases por COE hasta completar la última clase de ERE - Bautismo (Clase 8)'
             : 'Seguimiento de clase dictada, asistencia en COE vs. templo, visitas presenciales y novedades';
         }
         if (verifHistoryLegend) verifHistoryLegend.classList.toggle('hidden', isProj);
@@ -3132,13 +3225,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
       function renderVerifProjection() {
         const sedeVal = filterSede ? filterSede.value : 'all';
+        const etapaVal = filterEtapa ? filterEtapa.value : 'all';
         const q = (filterSearch ? filterSearch.value : '').trim().toLowerCase();
-        const horizonWeeks = getProjectionWeeks();
         const pace = Number(projPaceSelect ? projPaceSelect.value : 1) || 1;
         const stageFilterVal = projStageFilter ? projStageFilter.value : 'all';
-        const classesAdvanced = Math.round(horizonWeeks * pace);
-
-        syncPresetButtons(horizonWeeks);
 
         // Obtener el último reporte por cada COE dentro del rango de fechas global
         const latestByLeader = new Map();
@@ -3157,43 +3247,58 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         });
 
         let maxReportDate = '2026-01-01';
+        latestByLeader.forEach((r) => {
+          if (r[2] > maxReportDate) maxReportDate = r[2];
+        });
+        if (latestByLeader.size === 0) maxReportDate = '2026-12-30';
+
+        const encInfo = getEncounterLimitInfo(maxReportDate);
+        if (projEncounterClear) {
+          const hasAnyEnc = Boolean((projEncounterDay && projEncounterDay.value) || (projEncounterMonth && projEncounterMonth.value));
+          projEncounterClear.classList.toggle('hidden', !hasAnyEnc);
+        }
+
+        const horizonWeeks = encInfo.active ? encInfo.weeks : getProjectionWeeks();
+        const classesAdvanced = Math.round(horizonWeeks * pace);
+        syncPresetButtons(horizonWeeks, encInfo.active);
+
         const allItems = [];
         latestByLeader.forEach((r, liderIdx) => {
           const l = EXCEL_COES[liderIdx];
-          if (r[2] > maxReportDate) maxReportDate = r[2];
-
           const curStage = r[3];
           const curClass = r[4];
-          const curStep = curStage < 4 ? (curStage * 9 + curClass) : 36;
-          const curPct = Math.round((curStep / 36) * 100);
-          const remainingNow = Math.max(0, 36 - curStep);
+
+          // Respetar filtro global de Etapa actual si está activo
+          if (etapaVal !== 'all' && String(curStage) !== etapaVal) return;
+
+          const curStep = toEreStep(curStage, curClass);
+          const curPct = Math.round((curStep / ERE_TOTAL_CLASSES) * 100);
+          const remainingNow = Math.max(0, ERE_TOTAL_CLASSES - curStep);
 
           let projStage = curStage;
           let projClass = curClass;
           let projPct = curPct;
-          let finishedInHorizon = curStage === 4;
+          let isReadyForEncounter = curStage >= 4 || (curStage === 3 && curClass >= 8);
 
           if (curStage < 4) {
-            const projStep = curStep + classesAdvanced;
-            if (projStep >= 36) {
-              projStage = 4;
-              projClass = Math.min(9, Math.max(1, projStep - 36));
-              projPct = 100;
-              finishedInHorizon = true;
-            } else {
-              projStage = Math.floor((projStep - 1) / 9);
-              projClass = ((projStep - 1) % 9) + 1;
-              projPct = Math.round((projStep / 36) * 100);
-            }
+            const rawProjStep = curStep + classesAdvanced;
+            const cappedStep = Math.min(ERE_TOTAL_CLASSES, rawProjStep);
+            const mapped = fromEreStep(cappedStep);
+            projStage = mapped.stage;
+            projClass = mapped.cls;
+            projPct = Math.round((cappedStep / ERE_TOTAL_CLASSES) * 100);
+            isReadyForEncounter = cappedStep >= ERE_TOTAL_CLASSES;
           } else {
-            projStage = 4;
-            projClass = Math.min(9, curClass + classesAdvanced);
+            projStage = 3;
+            projClass = 8;
             projPct = 100;
-            finishedInHorizon = true;
+            isReadyForEncounter = true;
           }
 
           const weeksToFinish = remainingNow > 0 ? Math.ceil(remainingNow / pace) : 0;
-          const estFinishDate = remainingNow > 0 ? addWeeksToIso(r[2], weeksToFinish) : 'Ya finalizado';
+          const finishObj = remainingNow > 0 ? addWeeksToIsoObj(r[2], weeksToFinish) : null;
+          const estFinishDate = finishObj ? finishObj.label : 'Ya completó Bautismo';
+          const estFinishIso = finishObj ? finishObj.iso : r[2];
 
           allItems.push({
             liderIdx,
@@ -3206,13 +3311,14 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
             projStage,
             projClass,
             projPct,
-            finishedInHorizon,
-            estFinishDate
+            isReadyForEncounter,
+            estFinishDate,
+            estFinishIso
           });
         });
 
         const totalCoes = allItems.length;
-        const finishedCount = allItems.filter((it) => it.finishedInHorizon).length;
+        const finishedCount = allItems.filter((it) => it.isReadyForEncounter).length;
         const inProgressCount = totalCoes - finishedCount;
         const avgProjPct = totalCoes
           ? Math.round(allItems.reduce((s, it) => s + it.projPct, 0) / totalCoes)
@@ -3222,21 +3328,32 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         if (projKpiFinished) projKpiFinished.textContent = String(finishedCount);
         if (projKpiFinishedSub) {
           const pctFin = totalCoes ? Math.round((finishedCount / totalCoes) * 100) : 0;
-          projKpiFinishedSub.textContent = pctFin + '% completan las 36 clases ERE';
+          projKpiFinishedSub.textContent = pctFin + '% alcanzan Bautismo C8 (28 clases)';
         }
         if (projKpiInProgress) projKpiInProgress.textContent = String(inProgressCount);
         if (projKpiAvgPct) projKpiAvgPct.textContent = 'Avance promedio: ' + avgProjPct + '%';
-        if (projKpiDate) projKpiDate.textContent = getHorizonLabelText();
-        if (projKpiDateSub) {
-          projKpiDateSub.textContent = totalCoes ? ('Corte al ' + addWeeksToIso(maxReportDate, horizonWeeks)) : 'Sin reportes en rango';
-        }
-        if (projColTarget) {
-          projColTarget.textContent = 'Proyección (' + getHorizonLabelText() + ')';
+
+        if (encInfo.active) {
+          if (projKpiDate) projKpiDate.textContent = encInfo.label;
+          if (projKpiDateSub) projKpiDateSub.textContent = encInfo.weeks + ' sem límite (' + classesAdvanced + ' clases)';
+          if (projColTarget) projColTarget.textContent = 'Proyección (al ' + encInfo.label + ')';
+        } else {
+          if (projKpiDate) projKpiDate.textContent = getHorizonLabelText();
+          if (projKpiDateSub) {
+            projKpiDateSub.textContent = totalCoes ? ('Corte al ' + addWeeksToIso(maxReportDate, horizonWeeks)) : 'Sin reportes en rango';
+          }
+          if (projColTarget) {
+            projColTarget.textContent = 'Proyección (' + getHorizonLabelText() + ')';
+          }
         }
 
         const visibleItems = (selectedCoeIdx !== null
           ? allItems.filter((it) => it.liderIdx === selectedCoeIdx)
-          : allItems.filter((it) => stageFilterVal === 'all' || String(it.projStage) === stageFilterVal)
+          : allItems.filter((it) => {
+              if (stageFilterVal === 'all') return true;
+              if (stageFilterVal === 'ready') return it.isReadyForEncounter;
+              return String(it.projStage) === stageFilterVal;
+            })
         ).sort((a, b) => (b.projPct - a.projPct) || (a.remainingNow - b.remainingNow) || a.lider.n.localeCompare(b.lider.n));
 
         if (projTableBody) {
@@ -3245,15 +3362,19 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
           } else {
             projTableBody.innerHTML = visibleItems.map((it) => {
               const curMeta = STAGE_META[it.curStage] || STAGE_META[0];
-              const projMeta = STAGE_META[it.projStage] || STAGE_META[4];
+              const projMeta = STAGE_META[it.projStage] || STAGE_META[3];
               const curLabel = curMeta.full + ' · C' + it.curClass;
-              const projLabel = it.projStage === 4
-                ? (it.curStage === 4 ? 'Post - Encuentro · C' + it.projClass : 'Finaliza Pre-Encuentro')
-                : (projMeta.full + ' · C' + it.projClass);
+              const projLabel = it.curStage >= 4
+                ? 'Completado (Post - Encuentro)'
+                : (it.isReadyForEncounter
+                    ? 'ERE - Bautismo · C8 (Listo p/ Encuentro)'
+                    : (projMeta.full + ' · C' + it.projClass));
               const gainPct = Math.max(0, it.projPct - it.curPct);
               const remText = it.remainingNow === 0
-                ? 'Etapa ERE completada'
-                : (it.finishedInHorizon ? 'Completa las ' + it.remainingNow + ' clases restantes' : 'Faltan ' + it.remainingNow + ' clases ERE');
+                ? 'Bautismo C8 completado'
+                : (it.isReadyForEncounter
+                    ? 'Completa las ' + it.remainingNow + ' clases hasta Bautismo C8'
+                    : 'Faltan ' + it.remainingNow + ' clases para Bautismo C8');
               const isPinned = selectedCoeIdx === it.liderIdx;
               const rowCls = isPinned
                 ? 'bg-medSkyTint/50 hover:bg-medSkyTint/70 transition-colors'
@@ -3261,6 +3382,16 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
               const pinnedTag = isPinned
                 ? ' <span class="inline-block ml-1.5 px-1.5 py-0.5 rounded bg-medSkyDark text-white text-[10px] font-semibold align-middle">Fijado</span>'
                 : '';
+
+              let finishCellHtml = '<span class="text-xs font-semibold ' + (it.remainingNow === 0 ? 'text-medGreenDark' : 'text-ink') + ' tabular-nums">' + it.estFinishDate + '</span>';
+              if (encInfo.active && it.remainingNow > 0) {
+                const arrivesBefore = it.estFinishIso <= encInfo.iso;
+                finishCellHtml =
+                  '<div class="text-right">' +
+                    '<p class="text-xs font-semibold ' + (arrivesBefore ? 'text-medGreenDark' : 'text-medAmberDark') + ' tabular-nums">' + it.estFinishDate + '</p>' +
+                    '<p class="text-[10px] font-semibold ' + (arrivesBefore ? 'text-medGreenDark' : 'text-medAmberDark') + '">' + (arrivesBefore ? 'Llega antes del Encuentro' : 'Posterior al Encuentro') + '</p>' +
+                  '</div>';
+              }
 
               return (
                 '<tr class="' + rowCls + '">' +
@@ -3276,7 +3407,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
                     '<span class="inline-block px-2.5 py-1 rounded-md ' + curMeta.badgeClass + ' text-xs font-semibold">' + curLabel + '</span>' +
                   '</td>' +
                   '<td class="py-3 px-4">' +
-                    '<span class="inline-block px-2.5 py-1 rounded-md ' + (it.finishedInHorizon ? 'bg-medGreenTint text-medGreenDark' : projMeta.badgeClass) + ' text-xs font-semibold">' + projLabel + '</span>' +
+                    '<span class="inline-block px-2.5 py-1 rounded-md ' + (it.isReadyForEncounter ? 'bg-medGreenTint text-medGreenDark' : projMeta.badgeClass) + ' text-xs font-semibold">' + projLabel + '</span>' +
                   '</td>' +
                   '<td class="py-3 px-4 min-w-[180px]">' +
                     '<div class="flex items-center justify-between text-xs mb-1">' +
@@ -3288,9 +3419,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
                       (gainPct > 0 ? '<div class="h-full bg-medGreen/70" style="width: ' + gainPct + '%;"></div>' : '') +
                     '</div>' +
                   '</td>' +
-                  '<td class="py-3 px-4 text-right">' +
-                    '<span class="text-xs font-semibold ' + (it.remainingNow === 0 ? 'text-medGreenDark' : 'text-ink') + ' tabular-nums">' + it.estFinishDate + '</span>' +
-                  '</td>' +
+                  '<td class="py-3 px-4 text-right">' + finishCellHtml + '</td>' +
                 '</tr>'
               );
             }).join('');
@@ -3303,31 +3432,37 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
 
       if (projUnitWeeksBtn) {
         projUnitWeeksBtn.addEventListener('click', () => {
+          clearEncounterDate();
           if (projUnit !== 'weeks') {
             const cur = Math.max(1, Number(projHorizonInput ? projHorizonInput.value : 2) || 2);
             projUnit = 'weeks';
             if (projHorizonInput) projHorizonInput.value = String(Math.min(52, cur * 4));
             syncUnitButtons();
-            renderVerifProjection();
           }
+          renderVerifProjection();
         });
       }
       if (projUnitMonthsBtn) {
         projUnitMonthsBtn.addEventListener('click', () => {
+          clearEncounterDate();
           if (projUnit !== 'months') {
             const cur = Math.max(1, Number(projHorizonInput ? projHorizonInput.value : 8) || 8);
             projUnit = 'months';
             if (projHorizonInput) projHorizonInput.value = String(Math.min(12, Math.max(1, Math.round(cur / 4))));
             syncUnitButtons();
-            renderVerifProjection();
           }
+          renderVerifProjection();
         });
       }
-      if (projHorizonInput) projHorizonInput.addEventListener('input', () => renderVerifProjection());
+      if (projHorizonInput) projHorizonInput.addEventListener('input', () => { clearEncounterDate(); renderVerifProjection(); });
       if (projPaceSelect) projPaceSelect.addEventListener('change', () => renderVerifProjection());
       if (projStageFilter) projStageFilter.addEventListener('change', () => renderVerifProjection());
+      if (projEncounterDay) projEncounterDay.addEventListener('change', () => renderVerifProjection());
+      if (projEncounterMonth) projEncounterMonth.addEventListener('change', () => renderVerifProjection());
+      if (projEncounterClear) projEncounterClear.addEventListener('click', () => { clearEncounterDate(); renderVerifProjection(); });
       projPresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
+          clearEncounterDate();
           const pWeeks = Number(btn.getAttribute('data-proj-preset')) || 8;
           projUnit = 'weeks';
           if (projHorizonInput) projHorizonInput.value = String(pWeeks);
@@ -4937,16 +5072,17 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         if (selectEl.dataset.medEnhanced === '1') return;
         selectEl.dataset.medEnhanced = '1';
 
-        const isCompact = selectEl.id === 'cal-month-select';
+        const isCompact = selectEl.id === 'cal-month-select' || selectEl.id === 'proj-encounter-day' || selectEl.id === 'proj-encounter-month';
         const isAutoLg = selectEl.classList.contains('lg:w-auto');
-        const heightCls = selectEl.classList.contains('h-10') ? 'h-10' : (isCompact ? 'h-8' : 'h-9');
+        const heightCls = selectEl.classList.contains('h-10') ? 'h-10' : (selectEl.classList.contains('h-8') || isCompact ? 'h-8' : 'h-9');
 
-        selectEl.classList.add('sr-only');
+        selectEl.classList.add('hidden', 'sr-only');
+        selectEl.style.display = 'none';
         selectEl.tabIndex = -1;
         selectEl.setAttribute('aria-hidden', 'true');
 
         const wrap = document.createElement('div');
-        wrap.className = isCompact ? 'relative inline-block' : (isAutoLg ? 'relative w-full lg:w-auto' : 'relative w-full');
+        wrap.className = selectEl.id === 'cal-month-select' ? 'relative inline-block' : (isAutoLg ? 'relative w-full lg:w-auto' : 'relative w-full');
 
         const trigger = document.createElement('button');
         trigger.type = 'button';
