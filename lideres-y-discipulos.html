@@ -1852,7 +1852,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
 
     @media (min-width: 640px) {
-      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .md\:col-span-5 { grid-column: span 5 / span 5; }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
     }
     @media (min-width: 1280px) {
       .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1860,6 +1870,71 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .max-h-72 { max-height: 18rem; }
     .max-h-80 { max-height: 20rem; }
     .overflow-y-auto { overflow-y: auto; }
+
+    /* Armonización de scrollbars con Liquid Glass en modo claro y oscuro */
+    html {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.38) rgba(226, 232, 240, 0.4);
+    }
+    html.dark * {
+      scrollbar-color: rgba(96, 130, 194, 0.42) rgba(13, 23, 48, 0.55);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.42);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.36);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(71, 85, 105, 0.56);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: rgba(173, 20, 87, 0.58);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: rgba(13, 23, 48, 0.58);
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(96, 130, 194, 0.36);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: rgba(129, 162, 224, 0.56);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    html.dark ::-webkit-scrollbar-thumb:active {
+      background: rgba(240, 98, 146, 0.62);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
   </style>
 </head>
 <body class="bg-canvas text-ink antialiased flex flex-col">
@@ -1889,9 +1964,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
       </div>
 
-      <!-- Fila 2: Navegación de 5 pestañas distribuidas + Botón de modo claro/oscuro -->
+      <!-- Fila 2: Navegación de 4 pestañas distribuidas + Botón de modo claro/oscuro -->
       <div class="pt-2.5 border-t border-borderSoft flex items-center gap-2 sm:gap-3">
-        <nav role="tablist" aria-label="Secciones principales" class="flex-1 min-w-0 grid grid-cols-2 sm:grid-cols-5 bg-canvas p-1 rounded-xl border border-borderSoft gap-1">
+        <nav role="tablist" aria-label="Secciones principales" class="flex-1 min-w-0 grid grid-cols-2 sm:grid-cols-4 bg-canvas p-1 rounded-xl border border-borderSoft gap-1">
           <button id="tab-metricas" type="button" role="tab" aria-selected="false" aria-controls="panel-metricas" data-tab="metricas" class="tab-btn inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-muted hover:text-ink hover:bg-surface transition-colors">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"></path>
@@ -1903,12 +1978,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
             <span>Verificación</span>
-          </button>
-          <button id="tab-discipulos" type="button" role="tab" aria-selected="false" aria-controls="panel-discipulos" data-tab="discipulos" class="tab-btn inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-muted hover:text-ink hover:bg-surface transition-colors">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span>Discípulos</span>
           </button>
           <button id="tab-academia" type="button" role="tab" aria-selected="false" aria-controls="panel-academia" data-tab="academia" class="tab-btn inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-muted hover:text-ink hover:bg-surface transition-colors">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2952,130 +3021,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- PESTAÑA: DISCÍPULOS POR LÍDER Y COE                              -->
-    <!-- ================================================================ -->
-    <section id="panel-discipulos" role="tabpanel" aria-labelledby="tab-discipulos" class="hidden space-y-6">
-      <!-- Filtros del Directorio de Discípulos -->
-      <div class="bg-surface border border-borderSoft rounded-2xl p-4 sm:p-5 shadow-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-          <div>
-            <label for="disc-filter-sede" class="block text-xs font-semibold text-muted mb-1.5">Sede MED</label>
-            <select id="disc-filter-sede" class="w-full h-10 rounded-xl border border-borderSoft bg-canvas px-2.5 text-xs sm:text-sm text-ink font-medium focus:outline-none focus:ring-2 focus:ring-medMagenta">
-              <option value="all">Todas las sedes (4)</option>
-              <option value="MED Central">MED Central</option>
-              <option value="MED Calle del Cerro">MED Calle del Cerro</option>
-              <option value="MED El Carmelo">MED El Carmelo</option>
-              <option value="MED 5 de Octubre">MED 5 de Octubre</option>
-            </select>
-          </div>
-          <div>
-            <label for="disc-filter-lider" class="block text-xs font-semibold text-muted mb-1.5">Líder / COE</label>
-            <select id="disc-filter-lider" class="w-full h-10 rounded-xl border border-borderSoft bg-canvas px-2.5 text-xs sm:text-sm text-ink font-medium focus:outline-none focus:ring-2 focus:ring-medMagenta">
-              <option value="all">Todos los líderes (25)</option>
-            </select>
-          </div>
-          <div>
-            <label for="disc-filter-etapa" class="block text-xs font-semibold text-muted mb-1.5">Etapa actual</label>
-            <select id="disc-filter-etapa" class="w-full h-10 rounded-xl border border-borderSoft bg-canvas px-2.5 text-xs sm:text-sm text-ink font-medium focus:outline-none focus:ring-2 focus:ring-medMagenta">
-              <option value="all">Todas las etapas</option>
-              <option value="0">ERE - Evangelismo</option>
-              <option value="1">ERE - Sacrificio</option>
-              <option value="2">ERE - Arrepentimiento</option>
-              <option value="3">ERE - Bautismo</option>
-              <option value="4">Post - Encuentro</option>
-            </select>
-          </div>
-          <div>
-            <label for="disc-filter-search" class="block text-xs font-semibold text-muted mb-1.5">Buscar discípulo o líder</label>
-            <input id="disc-filter-search" type="search" placeholder="Nombre del discípulo, líder o barrio..." class="w-full h-10 rounded-xl border border-borderSoft bg-canvas px-2.5 text-xs sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-medMagenta">
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="disc-reset-btn" type="button" class="h-10 px-3 rounded-xl border border-borderSoft bg-canvas text-xs font-semibold text-ink hover:bg-surface transition-colors whitespace-nowrap">
-              Limpiar
-            </button>
-            <span id="disc-count-pill" class="flex-1 h-10 px-2.5 rounded-xl bg-medMagentaTint text-medMagentaDark text-xs font-semibold tabular-nums inline-flex items-center justify-center text-center whitespace-nowrap">
-              89 discípulos
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4 Tarjetas KPI de Discípulos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <article class="bg-surface border border-borderSoft rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wide text-muted">Total Discípulos</span>
-            <span class="w-8 h-8 rounded-lg bg-medMagentaTint text-medMagentaDark flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-            </span>
-          </div>
-          <p class="font-display text-3xl font-bold text-ink mt-3 tabular-nums" id="disc-kpi-total">89</p>
-          <p class="text-xs text-muted mt-1.5" id="disc-kpi-total-sub">En formación activa ERE / Post - Encuentro</p>
-        </article>
-
-        <article class="bg-surface border border-borderSoft rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wide text-muted">Líderes / COEs</span>
-            <span class="w-8 h-8 rounded-lg bg-medSkyTint text-medSkyDark flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-              </svg>
-            </span>
-          </div>
-          <p class="font-display text-3xl font-bold text-ink mt-3 tabular-nums" id="disc-kpi-lideres">25</p>
-          <p class="text-xs text-muted mt-1.5" id="disc-kpi-lideres-sub">COEs activas con seguimiento semanal</p>
-        </article>
-
-        <article class="bg-surface border border-borderSoft rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wide text-muted">Edad Promedio</span>
-            <span class="w-8 h-8 rounded-lg bg-medAmberTint text-medAmberDark flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-            </span>
-          </div>
-          <p class="font-display text-3xl font-bold text-ink mt-3 tabular-nums" id="disc-kpi-edad">26 años</p>
-          <p class="text-xs text-muted mt-1.5" id="disc-kpi-edad-sub">Rango de 15 a 47 años</p>
-        </article>
-
-        <article class="bg-surface border border-borderSoft rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wide text-muted">Asistencia al Templo</span>
-            <span class="w-8 h-8 rounded-lg bg-medGreenTint text-medGreenDark flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-              </svg>
-            </span>
-          </div>
-          <p class="font-display text-3xl font-bold text-ink mt-3 tabular-nums" id="disc-kpi-asist">82%</p>
-          <p class="text-xs text-muted mt-1.5">Promedio de asistencia sabatina de discípulos</p>
-        </article>
-      </div>
-
-      <!-- Directorio agrupado por Líder de Red y COE -->
-      <section class="bg-surface border border-borderSoft rounded-2xl p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-display text-base font-bold text-ink">Discípulos Agrupados por Líder y COE</h2>
-            <p class="text-xs text-muted mt-0.5">Cada tarjeta muestra al líder responsable, la ubicación de su COE y la ficha individual de sus discípulos</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="disc-groups-label" class="text-xs font-semibold text-muted tabular-nums">25 COEs mostradas</span>
-            <button id="disc-card-reset-btn" type="button" class="px-3 py-1.5 rounded-xl border border-borderSoft bg-canvas text-xs font-semibold text-ink hover:bg-surface transition-colors">
-              Limpiar
-            </button>
-          </div>
-        </div>
-        <div id="disc-groups-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Renderizado dinámicamente desde EXCEL_COES y EXCEL_DISCIPULOS -->
-        </div>
-      </section>
-    </section>
-
   </main>
 
   <footer class="border-t border-borderSoft bg-surface py-4 mt-4">
@@ -3121,12 +3066,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
         });
       }
 
-      // Navegación de 5 pestañas
+      // Navegación de 4 pestañas
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabPanels = {
         metricas: document.getElementById('panel-metricas'),
         verificacion: document.getElementById('panel-verificacion'),
-        discipulos: document.getElementById('panel-discipulos'),
         academia: document.getElementById('panel-academia'),
         mapa: document.getElementById('panel-mapa'),
       };
@@ -3544,29 +3488,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
         document.body.appendChild(leaderMultiMenu);
       }
 
-      const discFilterSede = document.getElementById('disc-filter-sede');
-      const discFilterLider = document.getElementById('disc-filter-lider');
-      const discFilterEtapa = document.getElementById('disc-filter-etapa');
-      const discFilterSearch = document.getElementById('disc-filter-search');
-      const discResetBtn = document.getElementById('disc-reset-btn');
-      const discCountPill = document.getElementById('disc-count-pill');
-      const discKpiTotal = document.getElementById('disc-kpi-total');
-      const discKpiTotalSub = document.getElementById('disc-kpi-total-sub');
-      const discKpiLideres = document.getElementById('disc-kpi-lideres');
-      const discKpiLideresSub = document.getElementById('disc-kpi-lideres-sub');
-      const discKpiEdad = document.getElementById('disc-kpi-edad');
-      const discKpiEdadSub = document.getElementById('disc-kpi-edad-sub');
-      const discKpiAsist = document.getElementById('disc-kpi-asist');
-      const discGroupsLabel = document.getElementById('disc-groups-label');
-      const discGroupsContainer = document.getElementById('disc-groups-container');
-
       function populateLeaderSelects() {
         const optsHtml = EXCEL_COES.map((coe, idx) =>
           '<option value="' + idx + '">' + coe.n + ' · ' + coe.cod + ' (' + coe.b + ')</option>'
         ).join('');
-        if (discFilterLider) {
-          discFilterLider.innerHTML = '<option value="all">Todos los líderes (' + EXCEL_COES.length + ')</option>' + optsHtml;
-        }
         if (leaderMultiMenu) {
           const allRow =
             '<button type="button" role="option" data-leader-opt="all" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between gap-2 transition-colors">' +
@@ -4098,112 +4023,6 @@ const EXCEL_REPORTES = [[0,1,"2026-01-03",2,2,3,3,3,0,"Sin novedades"],[0,1,"202
           renderVerificationDashboard();
         });
       }
-
-      function renderDiscipulosTab() {
-        if (!discGroupsContainer) return;
-        const sedeVal = discFilterSede ? discFilterSede.value : 'all';
-        const liderVal = discFilterLider ? discFilterLider.value : 'all';
-        const etapaVal = discFilterEtapa ? discFilterEtapa.value : 'all';
-        const q = (discFilterSearch ? discFilterSearch.value : '').trim().toLowerCase();
-
-        const filteredGroups = [];
-        const filteredDisciples = [];
-
-        EXCEL_COES.forEach((coe, idx) => {
-          if (sedeVal !== 'all' && coe.ig !== sedeVal) return;
-          if (liderVal !== 'all' && String(idx) !== liderVal) return;
-          const coeDiscs = (EXCEL_DISCIPULOS_BY_COE[idx] || []).filter((d) => {
-            if (etapaVal !== 'all' && String(d.etapaIdx) !== etapaVal) return false;
-            if (q) {
-              const hay = (d.nombre + ' ' + coe.n + ' ' + coe.b + ' ' + coe.ig + ' ' + coe.cod).toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          });
-          if (q && coeDiscs.length === 0) {
-            const coeHay = (coe.n + ' ' + coe.b + ' ' + coe.ig + ' ' + coe.cod).toLowerCase();
-            if (!coeHay.includes(q)) return;
-          }
-          if (etapaVal !== 'all' && coeDiscs.length === 0) return;
-          filteredGroups.push({ coe, idx, discs: coeDiscs });
-          coeDiscs.forEach((d) => filteredDisciples.push(d));
-        });
-
-        const totalDisc = filteredDisciples.length;
-        const avgAge = totalDisc ? Math.round(filteredDisciples.reduce((acc, d) => acc + d.edad, 0) / totalDisc) : 0;
-        const avgAsist = totalDisc ? Math.round(filteredDisciples.reduce((acc, d) => acc + d.asistTemplo, 0) / totalDisc) : 0;
-
-        if (discCountPill) discCountPill.textContent = totalDisc + (totalDisc === 1 ? ' discípulo' : ' discípulos');
-        if (discKpiTotal) discKpiTotal.textContent = String(totalDisc);
-        if (discKpiLideres) discKpiLideres.textContent = String(filteredGroups.length);
-        if (discKpiEdad) discKpiEdad.textContent = totalDisc ? avgAge + ' años' : '—';
-        if (discKpiAsist) discKpiAsist.textContent = totalDisc ? avgAsist + '%' : '—';
-        if (discGroupsLabel) discGroupsLabel.textContent = filteredGroups.length + (filteredGroups.length === 1 ? ' COE mostrada' : ' COEs mostradas');
-
-        if (filteredGroups.length === 0) {
-          discGroupsContainer.innerHTML =
-            '<div class="col-span-full rounded-xl border border-borderSoft bg-canvas p-6 text-center text-sm text-muted">' +
-              'No hay discípulos o COEs que coincidan con los filtros seleccionados.' +
-            '</div>';
-          return;
-        }
-
-        discGroupsContainer.innerHTML = filteredGroups.map(({ coe, idx, discs }) => {
-          const latestRep = LATEST_REPORT_BY_COE[idx];
-          const stageMeta = latestRep ? (STAGE_META[latestRep[3]] || STAGE_META[0]) : STAGE_META[0];
-          const rowsHtml = discs.length === 0
-            ? '<p class="text-xs text-muted italic py-2">Sin discípulos activos registrados en este corte.</p>'
-            : '<div class="space-y-2 mt-3">' + discs.map((d) => {
-                const m = STAGE_META[d.etapaIdx] || STAGE_META[0];
-                return (
-                  '<div class="rounded-xl border border-borderSoft bg-surface px-3 py-2 flex items-center justify-between gap-2">' +
-                    '<div class="min-w-0">' +
-                      '<p class="text-xs sm:text-sm font-semibold text-ink truncate">' + d.nombre + '</p>' +
-                      '<p class="text-[11px] text-muted tabular-nums">' + d.edad + ' años · Clase ' + d.clase + ' · ' + d.asistTemplo + '% templo</p>' +
-                    '</div>' +
-                    '<span class="px-2 py-0.5 rounded-md ' + m.badgeClass + ' text-[11px] font-semibold shrink-0">' + m.full + '</span>' +
-                  '</div>'
-                );
-              }).join('') + '</div>';
-
-          return (
-            '<article class="rounded-2xl border border-borderSoft bg-canvas p-4">' +
-              '<div class="flex items-start justify-between gap-2">' +
-                '<div class="min-w-0">' +
-                  '<div class="flex flex-wrap items-center gap-1.5">' +
-                    '<h3 class="text-sm font-bold text-ink">' + coe.n + '</h3>' +
-                    '<span class="px-2 py-0.5 rounded bg-medMagentaTint text-medMagentaDark text-[11px] font-semibold">' + coe.cod + '</span>' +
-                  '</div>' +
-                  '<p class="text-xs text-muted mt-0.5">' + coe.ig + ' · ' + coe.b + ' (' + coe.dir + ') · ' + coe.dia + ' ' + coe.hora + '</p>' +
-                '</div>' +
-                '<span class="px-2.5 py-1 rounded-lg ' + stageMeta.badgeClass + ' text-[11px] font-semibold shrink-0">' + discs.length + ' disc.</span>' +
-              '</div>' +
-              rowsHtml +
-            '</article>'
-          );
-        }).join('');
-      }
-
-      if (discFilterSede) discFilterSede.addEventListener('change', renderDiscipulosTab);
-      if (discFilterLider) discFilterLider.addEventListener('change', renderDiscipulosTab);
-      if (discFilterEtapa) discFilterEtapa.addEventListener('change', renderDiscipulosTab);
-      if (discFilterSearch) discFilterSearch.addEventListener('input', renderDiscipulosTab);
-      const discCardResetBtn = document.getElementById('disc-card-reset-btn');
-      function resetDiscipulosFilters() {
-        if (discFilterSede) discFilterSede.value = 'all';
-        if (discFilterLider) discFilterLider.value = 'all';
-        if (discFilterEtapa) discFilterEtapa.value = 'all';
-        if (discFilterSearch) discFilterSearch.value = '';
-        renderDiscipulosTab();
-        if (typeof window.syncMedCustomSelects === 'function') window.syncMedCustomSelects();
-      }
-      if (discResetBtn) {
-        discResetBtn.addEventListener('click', resetDiscipulosFilters);
-      }
-      if (discCardResetBtn) {
-        discCardResetBtn.addEventListener('click', resetDiscipulosFilters);
-      }
-      renderDiscipulosTab();
 
       // Proyección de avance de clases en COEs hasta la última clase de ERE - Bautismo (28 clases)
       let verifMode = 'history'; // 'history' | 'projection'
