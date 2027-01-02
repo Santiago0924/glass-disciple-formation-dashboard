@@ -2502,7 +2502,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
 
         <!-- Controles de filtro rápido de líder (soporta Ctrl+Clic múltiple), COE y búsqueda directa de discípulo -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-5">
           <div class="md:col-span-5 relative">
             <label for="leader-multi-trigger" class="block text-xs font-semibold text-muted mb-1">
               Líder / COE <span class="font-normal text-[11px]">(Ctrl+Clic para varios)</span>
@@ -2532,7 +2532,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div id="leader-selected-chips" class="hidden flex-wrap items-center gap-1.5 mb-4"></div>
 
         <!-- Resumen del líder seleccionado + lista de discípulos -->
-        <div id="leader-card-body" class="space-y-4">
+        <div id="leader-card-body" class="space-y-4 pt-4 border-t border-borderSoft">
           <!-- Renderizado dinámicamente desde EXCEL_COES y EXCEL_DISCIPULOS -->
         </div>
       </section>
@@ -2929,20 +2929,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
           <!-- Panel lateral de inspección y registro rápido -->
           <aside class="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-borderSoft p-5 map-aside-panel flex flex-col justify-between gap-5">
-            <div>
-              <span id="pin-type-badge" class="inline-block px-2.5 py-1 rounded-full bg-medRedTint text-medRedDark text-xs font-semibold">
-                Templo Central / Sede
-              </span>
-              <h3 id="pin-title" class="font-display text-sm font-bold text-ink mt-2.5 leading-snug">
-                Templo Central Monte de Sion
-              </h3>
-              <p id="pin-address" class="text-xs text-muted mt-1 text-balance">
-                Calle Real #14-22, Barrio Centro, Turbaco, Bolívar
-              </p>
-              <p id="pin-coords" class="text-xs font-medium text-ink mt-2 tabular-nums">
-                10.3318° N, -75.4126° W
-              </p>
-              <div class="mt-3.5 p-3.5 rounded-xl bg-canvas border border-borderSoft">
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-canvas border border-borderSoft">
+                <span id="pin-type-badge" class="inline-block px-2.5 py-1 rounded-full bg-medRedTint text-medRedDark text-xs font-semibold">
+                  Templo Central / Sede
+                </span>
+                <h3 id="pin-title" class="font-display text-sm font-bold text-ink mt-2.5 leading-snug">
+                  Templo Central Monte de Sion
+                </h3>
+                <p id="pin-address" class="text-xs text-muted mt-1 text-balance">
+                  Calle Real #14-22, Barrio Centro, Turbaco, Bolívar
+                </p>
+                <p id="pin-coords" class="text-xs font-medium text-ink mt-2 tabular-nums">
+                  10.3318° N, -75.4126° W
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-borderSoft">
                 <p class="text-xs font-semibold text-muted uppercase tracking-wide">Detalle operativo</p>
                 <p id="pin-details" class="text-sm text-ink mt-1">
                   Sede principal del Ministerio Escuela de David. Coordina COEs y formación semanal.
@@ -2950,12 +2952,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
 
               <!-- Acción rápida cuando se selecciona un barrio por alcanzar -->
-              <button id="pin-use-barrio-btn" type="button" class="hidden mt-3 w-full py-2 px-3 rounded-xl bg-medAmberTint text-medAmberDark text-xs font-semibold hover:opacity-90 transition-opacity">
+              <button id="pin-use-barrio-btn" type="button" class="hidden w-full py-2 px-3 rounded-xl bg-medAmberTint text-medAmberDark text-xs font-semibold hover:opacity-90 transition-opacity">
                 Registrar punto en este barrio
               </button>
 
               <!-- Caja de eliminación protegida por código (visible en cualquier punto del mapa) -->
-              <div id="pin-delete-box" class="mt-3 p-3 rounded-xl bg-medRedTint/50 border border-medRed/30 space-y-2">
+              <div id="pin-delete-box" class="p-3.5 rounded-xl bg-medRedTint/50 border border-medRed/30 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <p class="text-xs font-bold text-medRedDark">Eliminar este punto</p>
                   <span class="text-[10px] font-semibold text-medRedDark/80">Con código</span>
@@ -3157,6 +3159,9 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
       const MAX_DATE = '2026-12-25';
       let globalDateFrom = MIN_DATE;
       let globalDateTo = MAX_DATE;
+      let dateRangeSetByStage = false;
+      let baseDateFromBeforeStage = MIN_DATE;
+      let baseDateToBeforeStage = MAX_DATE;
 
       const globalDateFromInput = document.getElementById('global-date-from');
       const globalDateToInput = document.getElementById('global-date-to');
@@ -3198,10 +3203,12 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
         return Boolean(r[9] && r[9].toLowerCase().includes('discípulo nuevo'));
       }
 
-      function getDateFilteredReports() {
+      function getDateFilteredReports(dateFromOverride, dateToOverride) {
+        const dFrom = dateFromOverride !== undefined ? dateFromOverride : globalDateFrom;
+        const dTo = dateToOverride !== undefined ? dateToOverride : globalDateTo;
         return EXCEL_REPORTES.filter((r) => {
-          if (globalDateFrom && r[2] < globalDateFrom) return false;
-          if (globalDateTo && r[2] > globalDateTo) return false;
+          if (dFrom && r[2] < dFrom) return false;
+          if (dTo && r[2] > dTo) return false;
           return true;
         });
       }
@@ -3209,9 +3216,10 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
       function getFilteredReports(opts) {
         const ignoreEtapa = Boolean(opts && opts.ignoreEtapa);
         const ignoreLeader = Boolean(opts && opts.ignoreLeader);
+        const etapaOverride = opts && opts.etapaOverride !== undefined ? opts.etapaOverride : null;
         const sedeVal = filterSede ? filterSede.value : 'all';
-        const mesVal = filterMes ? filterMes.value : 'all';
-        const etapaVal = ignoreEtapa ? 'all' : (filterEtapa ? filterEtapa.value : 'all');
+        const mesVal = (opts && opts.ignoreMes) ? 'all' : (filterMes ? filterMes.value : 'all');
+        const etapaVal = etapaOverride !== null ? etapaOverride : (ignoreEtapa ? 'all' : (filterEtapa ? filterEtapa.value : 'all'));
         const visitaVal = filterVisita ? filterVisita.value : 'all';
         const q = (filterSearch ? filterSearch.value : '').trim().toLowerCase();
 
@@ -3224,7 +3232,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           }
         }
 
-        const res = getDateFilteredReports().filter((r) => {
+        const res = getDateFilteredReports(opts && opts.dateFromOverride, opts && opts.dateToOverride).filter((r) => {
           const lider = EXCEL_COES[r[0]];
           if (!lider) return false;
           if (activeLeaderIds.size > 0 && !activeLeaderIds.has(r[0])) return false;
@@ -3241,6 +3249,57 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
         });
         res.sort((a, b) => (b[2] > a[2] ? 1 : b[2] < a[2] ? -1 : 0));
         return res;
+      }
+
+      function markDateChangedManually() {
+        dateRangeSetByStage = false;
+        baseDateFromBeforeStage = globalDateFrom;
+        baseDateToBeforeStage = globalDateTo;
+      }
+
+      function syncDateRangeForStage(etapaVal) {
+        if (etapaVal === 'all') {
+          if (dateRangeSetByStage) {
+            globalDateFrom = baseDateFromBeforeStage;
+            globalDateTo = baseDateToBeforeStage;
+            dateRangeSetByStage = false;
+            if (typeof syncAllTabsForDateRange === 'function') {
+              syncAllTabsForDateRange();
+              return true;
+            }
+          }
+          return false;
+        }
+        if (!dateRangeSetByStage) {
+          baseDateFromBeforeStage = globalDateFrom;
+          baseDateToBeforeStage = globalDateTo;
+        }
+        const stageMatches = getFilteredReports({
+          etapaOverride: etapaVal,
+          ignoreMes: dateRangeSetByStage,
+          dateFromOverride: baseDateFromBeforeStage,
+          dateToOverride: baseDateToBeforeStage
+        });
+        if (stageMatches.length > 0) {
+          let minD = stageMatches[0][2];
+          let maxD = stageMatches[0][2];
+          stageMatches.forEach((r) => {
+            if (r[2] < minD) minD = r[2];
+            if (r[2] > maxD) maxD = r[2];
+          });
+          globalDateFrom = minD;
+          globalDateTo = maxD;
+          dateRangeSetByStage = true;
+        } else {
+          globalDateFrom = baseDateFromBeforeStage;
+          globalDateTo = baseDateToBeforeStage;
+          dateRangeSetByStage = false;
+        }
+        if (typeof syncAllTabsForDateRange === 'function') {
+          syncAllTabsForDateRange();
+          return true;
+        }
+        return false;
       }
 
       let selectedCoeIdx = null;
@@ -3261,7 +3320,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           if (typeof selectedLeaderIndices !== 'undefined') selectedLeaderIndices.clear();
           if (typeof syncLeaderMultiUI === 'function') syncLeaderMultiUI();
           syncPinnedCoePill();
-          renderVerificationDashboard();
+          if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+            syncDateRangeForStage(filterEtapa.value);
+          } else {
+            renderVerificationDashboard();
+          }
           if (typeof renderVerifProjection === 'function' && verifMode === 'projection') {
             renderVerifProjection();
           }
@@ -3274,14 +3337,18 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
         verifActiveStagePill.addEventListener('click', () => {
           if (filterEtapa) filterEtapa.value = 'all';
           currentPage = 1;
-          renderVerificationDashboard();
+          if (!syncDateRangeForStage('all')) {
+            renderVerificationDashboard();
+          }
         });
       }
 
       function renderVerificationDashboard() {
         const etapaVal = filterEtapa ? filterEtapa.value : 'all';
         const filtered = getFilteredReports();
-        const allStagesFiltered = etapaVal === 'all' ? filtered : getFilteredReports({ ignoreEtapa: true });
+        const allStagesFiltered = dateRangeSetByStage
+          ? getFilteredReports({ ignoreEtapa: true, ignoreMes: true, dateFromOverride: baseDateFromBeforeStage, dateToOverride: baseDateToBeforeStage })
+          : (etapaVal === 'all' ? filtered : getFilteredReports({ ignoreEtapa: true }));
 
         const liderSet = new Set();
         const sedeSet = new Set();
@@ -3414,7 +3481,9 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
                 setVerifMode('history');
               }
               currentPage = 1;
-              renderVerificationDashboard();
+              if (!syncDateRangeForStage(filterEtapa ? filterEtapa.value : 'all')) {
+                renderVerificationDashboard();
+              }
             });
           });
         }
@@ -3478,7 +3547,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
                 const idx = Number(tr.getAttribute('data-coe-idx'));
                 selectedCoeIdx = selectedCoeIdx === idx ? null : idx;
                 syncPinnedCoePill();
-                renderVerificationDashboard();
+                if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+                  syncDateRangeForStage(filterEtapa.value);
+                } else {
+                  renderVerificationDashboard();
+                }
               });
             });
           }
@@ -3671,7 +3744,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           }
           syncLeaderMultiUI();
           syncPinnedCoePill();
-          renderLeaderDiscipleCard();
+          if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+            syncDateRangeForStage(filterEtapa.value);
+          } else {
+            renderVerificationDashboard();
+          }
         });
       }
 
@@ -3684,7 +3761,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
             selectedCoeIdx = selectedLeaderIndices.size === 1 ? Array.from(selectedLeaderIndices)[0] : null;
             syncLeaderMultiUI();
             syncPinnedCoePill();
-            renderLeaderDiscipleCard();
+            if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+              syncDateRangeForStage(filterEtapa.value);
+            } else {
+              renderVerificationDashboard();
+            }
             return;
           }
           const clrBtn = e.target.closest('[data-clear-all-leaders]');
@@ -3693,7 +3774,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
             selectedCoeIdx = null;
             syncLeaderMultiUI();
             syncPinnedCoePill();
-            renderLeaderDiscipleCard();
+            if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+              syncDateRangeForStage(filterEtapa.value);
+            } else {
+              renderVerificationDashboard();
+            }
           }
         });
       }
@@ -3892,7 +3977,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
               const targetIdx = Number(pinBtn.getAttribute('data-pin-coe-from-card'));
               selectedCoeIdx = selectedCoeIdx === targetIdx ? null : targetIdx;
               syncPinnedCoePill();
-              renderVerificationDashboard();
+              if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+                syncDateRangeForStage(filterEtapa.value);
+              } else {
+                renderVerificationDashboard();
+              }
             });
           }
           return;
@@ -3952,7 +4041,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
               selectedCoeIdx = idx;
               syncLeaderMultiUI();
               syncPinnedCoePill();
-              renderVerificationDashboard();
+              if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+                syncDateRangeForStage(filterEtapa.value);
+              } else {
+                renderVerificationDashboard();
+              }
             });
           });
           return;
@@ -4003,7 +4096,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
             selectedCoeIdx = idx;
             syncLeaderMultiUI();
             syncPinnedCoePill();
-            renderVerificationDashboard();
+            if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+              syncDateRangeForStage(filterEtapa.value);
+            } else {
+              renderVerificationDashboard();
+            }
           });
         });
       }
@@ -4020,7 +4117,11 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           selectedCoeIdx = null;
           syncLeaderMultiUI();
           syncPinnedCoePill();
-          renderVerificationDashboard();
+          if (filterEtapa && filterEtapa.value !== 'all' && dateRangeSetByStage) {
+            syncDateRangeForStage(filterEtapa.value);
+          } else {
+            renderVerificationDashboard();
+          }
         });
       }
 
@@ -4653,6 +4754,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
             globalDateTo = '2026-' + mStr + '-' + String(lastDay).padStart(2, '0');
           }
         }
+        markDateChangedManually();
         if (typeof syncAllTabsForDateRange === 'function') {
           syncAllTabsForDateRange();
         } else {
@@ -4660,7 +4762,12 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           renderVerificationDashboard();
         }
       });
-      if (filterEtapa) filterEtapa.addEventListener('change', () => { currentPage = 1; renderVerificationDashboard(); });
+      if (filterEtapa) filterEtapa.addEventListener('change', () => {
+        currentPage = 1;
+        if (!syncDateRangeForStage(filterEtapa.value)) {
+          renderVerificationDashboard();
+        }
+      });
       if (filterVisita) filterVisita.addEventListener('change', () => { currentPage = 1; renderVerificationDashboard(); });
       if (filterSearch) filterSearch.addEventListener('input', () => { currentPage = 1; renderVerificationDashboard(); });
       if (resetBtn) {
@@ -4677,6 +4784,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           selectedCoeIdx = null;
           globalDateFrom = MIN_DATE;
           globalDateTo = MAX_DATE;
+          markDateChangedManually();
           if (typeof syncAllTabsForDateRange === 'function') {
             syncAllTabsForDateRange();
           } else {
@@ -5253,6 +5361,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
               }
               tempStart = null;
               if (calHint) calHint.textContent = 'Haz clic en el día inicial y luego en el día final';
+              markDateChangedManually();
               syncAllTabsForDateRange();
               renderCalendarGrid();
             }
@@ -5319,6 +5428,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           globalDateTo = tempStart;
           pickingEnd = false;
           tempStart = null;
+          markDateChangedManually();
           syncAllTabsForDateRange();
         }
         dateRangePopover.classList.add('hidden');
@@ -5438,6 +5548,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           const parts = globalDateFrom.split('-');
           calViewYear = parseInt(parts[0], 10) || 2026;
           calViewMonth = (parseInt(parts[1], 10) || 1) - 1;
+          markDateChangedManually();
           syncAllTabsForDateRange();
           renderCalendarGrid();
         });
@@ -5455,6 +5566,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
         const parts = globalDateFrom.split('-');
         calViewYear = parseInt(parts[0], 10) || 2026;
         calViewMonth = (parseInt(parts[1], 10) || 1) - 1;
+        markDateChangedManually();
         syncAllTabsForDateRange();
         renderCalendarGrid();
       }
@@ -5468,6 +5580,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
         }
         pickingEnd = false;
         tempStart = null;
+        markDateChangedManually();
         syncAllTabsForDateRange();
         renderCalendarGrid();
       }
@@ -5488,6 +5601,7 @@ const EXCEL_REPORTES = [[0,1,"2026-01-07",1,3,8,6,10,0,"Se oró por petición fa
           tempStart = null;
           calViewYear = 2026;
           calViewMonth = 0;
+          markDateChangedManually();
           syncAllTabsForDateRange();
           renderCalendarGrid();
         });
